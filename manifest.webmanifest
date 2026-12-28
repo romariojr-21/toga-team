@@ -1,0 +1,1 @@
+{"name": "Toga team app", "short_name": "Toga", "start_url": "./", "display": "standalone", "background_color": "#e4e4e6", "theme_color": "#e4e4e6", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
