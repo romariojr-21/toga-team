@@ -44,6 +44,7 @@ button:active{transform:scale(.97)}button:disabled{opacity:.5}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar .pill{font-size:18px;min-width:46px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
 .days button{border-radius:14px;padding:8px 0;font-size:12px;background:#f3f3f4;min-height:54px}.days b{display:block;font-size:18px}.days [aria-pressed=true]{background:var(--ink);color:#fff}
 .seg{display:flex;background:#d3d3d7;border-radius:14px;padding:4px;margin-top:12px}.seg button{flex:1;border-radius:11px;min-height:40px;font-weight:600;font-size:15px}.seg [aria-pressed=true]{background:var(--card)}
+.seg.two{display:grid;grid-template-columns:1fr 1fr;gap:4px}.seg.two button{padding:6px 4px;min-height:48px;line-height:1.2}
 .group{display:flex;justify-content:space-between;margin:18px 2px 8px;font-weight:700}.person{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:18px;padding:11px 14px;margin-bottom:7px;background:var(--card)}
 .person .av{margin:0;width:38px;height:38px;font-size:17px}.person div{flex:1;min-width:0}.person small{display:block;font-size:13px;opacity:.8}.person .t{flex:none;text-align:right;font-weight:600;font-size:14px}.person.in .av{background:var(--go)}
 .scroll{overflow:auto;border-radius:16px;background:var(--card);margin-top:12px;max-height:70vh}table{border-collapse:separate;border-spacing:0;font-size:12px}td,th{padding:4px;border-bottom:1px solid var(--line);min-width:92px;text-align:center}
@@ -89,7 +90,7 @@ const weekKey=w=>new Date((dayNo()-wd()+7*w)*864e5).toISOString().slice(0,10);
 const dateOf=(w,i)=>new Date((dayNo()-wd()+7*w+i)*864e5),nice=d=>new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}).format(d);
 const hhmm=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dubai",hour:"2-digit",minute:"2-digit"}).format(Date.now());
 const keep={get(k){try{return JSON.parse(localStorage.getItem("toga_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("toga_"+k,JSON.stringify(v))}catch(e){}}};
-let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="Fridge";
+let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="";
 
 /* ---------- preview data (no real staff) ---------- */
 const demo={on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
@@ -101,7 +102,7 @@ function demoApi(q){
   if(q.action==="temp"){demo.temps.push({time,unit:q.unit,celsius:q.celsius,by:q.name,status:+q.celsius>(q.unit==="Freezer"?-18:5)?"TOO WARM":"OK"});return true}
   if(q.action==="report")return[{name:"Ali",in:String(Date.now()-36e6),out:String(Date.now())},{name:"Bea",in:String(Date.now()-24e6),out:String(Date.now())}];
   const A="7:15AM-3:30PM BAR",P="3:00PM-11:00PM WAITER 3",O="DAYOFF",base={Ali:[A,A,A,O,A,A,A],Bea:[P,P,O,P,P,P,P],Cara:[O,A,A,A,P,P,P],Dan:[P,O,P,P,A,A,A],Eva:Array(7).fill("VACATION")};
-  return{name:q.name,manager:q.name==="Manager",staff:people.map((name,i)=>({name,role:roles[i]})),rota:demo.weeks[q.week]||base,copiedFrom:null,normalHours:8,radius:100,onShift:demo.on,
+  return{name:q.name,manager:q.name==="Manager",staff:people.map((name,i)=>({name,role:roles[i]})),rota:demo.weeks[q.week]||base,copiedFrom:null,normalHours:8,radius:100,onShift:demo.on,units:["Fridge","Fridge storage area","Fridge dessert area","Freezer"],
     tasks:[["Opening","Wipe counters and tables"],["Opening","Dial in espresso"],["Closing","Clean the espresso machine"]].map(([area,task])=>({area,task,done:demo.done[task]||null})),temps:demo.temps};
 }
 async function api(body){
@@ -227,9 +228,10 @@ function checksView(){
   for(const g of new Set(t.map(x=>x.area)))out.push(el("h2",{},g),el("div",{className:"card",style:"padding:4px 18px"},...t.filter(x=>x.area===g).map((x,i)=>{
     const b=el("button",{className:"task"+(x.done?" done":""),style:i?"":"border:0",disabled:!!x.done},el("span",{className:"box"},x.done?icon("M5 13l4 4L19 7",1):null),el("span",{},x.task,x.done?el("small",{},x.done.by+" at "+x.done.time):null));
     b.onclick=async()=>{x.done={by:home.name,time:hhmm()};buzz();render();try{await api({action:"tick",area:x.area,task:x.task})}catch(e){x.done=null;render();say(words(e),"bad")}};return b})));
-  const box=el("input",{type:"number",step:"0.1",value:unit==="Fridge"?"4":"-18","aria-label":"Temperature in °C"}),bump=n=>()=>{box.value=Math.round(((+box.value||0)+n)*10)/10;buzz()},b=el("button",{className:"btn"},"Record temperature");
+  const units=home.units||["Fridge","Freezer"];if(!units.includes(unit))unit=units[0];
+  const box=el("input",{type:"number",step:"0.1",value:/freezer/i.test(unit)?"-18":"4","aria-label":"Temperature in °C"}),bump=n=>()=>{box.value=Math.round(((+box.value||0)+n)*10)/10;buzz()},b=el("button",{className:"btn"},"Record temperature");
   b.onclick=()=>run(b,async()=>{await api({action:"temp",unit,celsius:box.value});say(unit+" recorded","ok");await refresh()});
-  out.push(el("h2",{},"Temperatures"),el("div",{className:"card"},el("div",{className:"seg",style:"margin:0;background:#ededef"},...["Fridge","Freezer"].map(u=>el("button",{"aria-pressed":String(u===unit),onclick:()=>{unit=u;render()}},u))),
+  out.push(el("h2",{},"Temperatures"),el("div",{className:"card"},el("div",{className:"seg two",style:"margin:0;background:#ededef"},...units.map(u=>el("button",{"aria-pressed":String(u===unit),onclick:()=>{unit=u;render()}},u))),
     el("div",{className:"step"},el("button",{"aria-label":"Colder",onclick:bump(-.5)},"−"),box,el("button",{"aria-label":"Warmer",onclick:bump(.5)},"+")),b,
     ...home.temps.slice().reverse().map((x,i)=>el("div",{className:"log",style:i?"":"margin-top:14px"},el("span",{},x.time+" · "+x.unit+" · "+x.by),el("span",{className:x.status==="OK"?"":"warm"},x.celsius+"°C"+(x.status==="OK"?"":" too warm"))))));
   return out;
