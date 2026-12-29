@@ -56,6 +56,11 @@ th{position:sticky;top:0;background:var(--card);z-index:1;padding:9px 4px}td:fir
 .prog{height:10px;background:#ededef;border-radius:9px;overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;background:var(--go);border-radius:9px;transition:width .4s}
 .task{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 0;border-top:1px solid #ededef;opacity:1!important}.task .box{width:30px;height:30px;border-radius:10px;border:2px solid #97979c;flex:none;display:grid;place-items:center;color:#fff}.task.done .box{background:var(--go);border-color:var(--go)}.task small{display:block;color:var(--mut)}
 .redo{flex:none;margin-left:auto;background:#ededef;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600}.kill{flex:none;width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--mut)}.line{display:flex;align-items:center;gap:6px;border-top:1px solid #ededef}.line:first-child,.line .task{border-top:0}.tick{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600}.tick input{width:24px;height:24px;accent-color:var(--go)}
+.bean{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ededef}.bean:first-child{border:0}.bean .nm{flex:1;min-width:0;text-align:left;font-weight:600;font-size:15px;line-height:1.25}.bean small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:3px}.bean small.warn{color:var(--stop);font-weight:700}.num{font:400 28px/1 var(--head);min-width:38px;text-align:right}
+.open{flex:none;background:#ededef;border-radius:13px;padding:10px 12px;font-size:13px;font-weight:600;min-height:44px}.mini{display:flex;align-items:center;flex:none;background:#ededef;border-radius:14px}.mini button{width:42px;height:44px;font-size:22px}.mini input{width:44px;height:44px;border:0;background:none;text-align:center;font-weight:700;font-size:17px;appearance:textfield;-moz-appearance:textfield}.mini input::-webkit-inner-spin-button{display:none}
+.track{list-style:none;margin:14px 0 4px;padding:0}.track li{position:relative;padding:0 0 16px 34px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}.track li::before{content:"";position:absolute;left:4px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #c3c3c8}.track li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:-3px;width:3px;background:#dcdce0}.track li.ok{color:var(--ink);font-weight:600}.track li.ok::before{background:var(--go);border-color:var(--go)}.track li.ok:not(:last-child)::after{background:var(--go)}.track li.at::before{box-shadow:0 0 0 5px #1c6b4730}
+.tag{border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;background:var(--am)}.tag.requested{background:var(--pm)}.tag.out{background:var(--off)}.tag.received{background:var(--vac)}.tag.declined,.tag.cancelled{background:#e3e3e6}.order{margin-top:12px}.items{margin:10px 0 0;padding:0;list-style:none;font-size:15px}.items li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.items b{white-space:nowrap}
+.dot{position:absolute;top:4px;right:calc(50% - 20px);min-width:18px;height:18px;border-radius:9px;background:var(--stop);color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px}nav button{position:relative}.stick{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--card);padding:4px 0 calc(18px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom))}
 .step{display:grid;grid-template-columns:58px 1fr 58px;gap:10px;margin:12px 0}.step button{background:#ededef;border-radius:16px;font-size:26px;height:62px}.step input{width:100%;text-align:center;font:400 30px var(--head);border:0;background:#f6f6f7;border-radius:16px}
 .log{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ededef;font-size:14px}.log .warm{color:var(--stop);font-weight:700}
 .field{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px}
@@ -74,7 +79,7 @@ dialog{border:0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));margi
 <p id="preview" class="mut" hidden>Preview with sample data. Nothing is saved, any PIN works and location isn't checked.</p>
 <section id="who"><h1>Who's here?</h1><p class="mut" style="margin:6px 0 0">Tap your name to sign in.</p><div id="names" class="names"></div></section>
 <section id="pinbox" hidden><span class="av" id="pinav"></span><h1 id="pinname"></h1><p class="mut" style="margin:4px 0 0">Enter your PIN</p><div id="dots" role="status" aria-label="No digits entered"></div><div id="pad"></div><button id="go" class="btn">Sign in</button></section>
-<section data-tab="Clock" hidden></section><section data-tab="Rota" hidden></section><section data-tab="Checks" hidden></section><section data-tab="Report" hidden></section>
+<section data-tab="Clock" hidden></section><section data-tab="Rota" hidden></section><section data-tab="Checks" hidden></section><section data-tab="Report" hidden></section><section data-tab="Coffee" hidden></section>
 </main>
 <div id="save" hidden><span id="saveword"></span><button id="undo">Undo</button><button id="saveit">Save week</button></div>
 <nav hidden></nav><div id="msg" role="status" hidden></div><dialog id="sheet"></dialog>
@@ -91,10 +96,10 @@ const weekKey=w=>new Date((dayNo()-wd()+7*w)*864e5).toISOString().slice(0,10);
 const dateOf=(w,i)=>new Date((dayNo()-wd()+7*w+i)*864e5),nice=d=>new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}).format(d);
 const hhmm=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dubai",hour:"2-digit",minute:"2-digit"}).format(Date.now());
 const keep={get(k){try{return JSON.parse(localStorage.getItem("toga_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("toga_"+k,JSON.stringify(v))}catch(e){}}};
-let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="";
+let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="",beans=null,cof="stock";const BIRU="Biru Roastery";
 
 /* ---------- preview data (no real staff) ---------- */
-const demo={extra:[["Ali","Check the washroom",true,true]],on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
+const demo={beans:{items:["Brazil Sample Natural","Colombia Sample Washed","Ethiopia Sample Natural"].map((name,i)=>({name,size:"250 g",stock:[5,1,3][i],low:2,target:6,perDay:null})),orders:[]},extra:[["Ali","Check the washroom",true,true]],on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
 function demoApi(q){
   if(q.action==="names")return people;const time=hhmm();
   if(q.action==="clock"){demo.on=q.direction==="in"?[...demo.on,q.name]:demo.on.filter(n=>n!==q.name);return{time,metres:0}}
@@ -103,6 +108,11 @@ function demoApi(q){
   if(q.action==="addTask"){demo.extra.push([q.area,q.task,true,q.repeat]);return true}
   if(q.action==="removeTask"){demo.extra=demo.extra.filter(x=>x[1]!==q.task);return true}
   if(q.action==="temp"){demo.temps.push({time,unit:q.unit,celsius:q.celsius,by:q.name,status:+q.celsius>(q.unit==="Freezer"?-18:5)?"TOO WARM":"OK"});return true}
+  const B=demo.beans,bean=n=>B.items.find(c=>c.name===n),ts=()=>new Date(dubai()).toISOString().slice(0,16).replace("T"," "),bv=()=>({...structuredClone(B),name:q.name,biru:q.name===BIRU,canOrder:q.name!==BIRU});
+  if(q.action==="openBag")bean(q.coffee).stock--;if(q.action==="countStock")for(const n in q.counts)bean(n).stock=q.counts[n];
+  if(q.action==="newOrder")B.orders.unshift({id:String(B.orders.length+1),by:q.name,items:q.items,note:q.note,status:"requested",requested:ts()});
+  if(q.action==="orderStep"){const o=B.orders.find(x=>x.id===q.id);o.status=q.step;o[q.step]=ts();if(q.reason)o.reason=q.reason;if(q.step==="received"){o.received_items=q.items;q.items.forEach(i=>bean(i.n).stock+=i.q)}else if(/ed$/.test(q.step)&&/^(declined|cancelled)$/.test(q.step))o.closed=ts()}
+  if(["coffee","openBag","countStock","newOrder","orderStep","saveCoffee","hideCoffee"].includes(q.action))return bv();
   if(q.action==="report")return[{name:"Ali",in:String(Date.now()-36e6),out:String(Date.now())},{name:"Bea",in:String(Date.now()-24e6),out:String(Date.now())}];
   const A="7:15AM-3:30PM BAR",P="3:00PM-11:00PM WAITER 3",O="DAYOFF",base={Ali:[A,A,A,O,A,A,A],Bea:[P,P,O,P,P,P,P],Cara:[O,A,A,A,P,P,P],Dan:[P,O,P,P,A,A,A],Eva:Array(7).fill("VACATION")};
   return{name:q.name,manager:q.name==="Manager",staff:people.map((name,i)=>({name,role:roles[i]})),rota:demo.weeks[q.week]||base,copiedFrom:null,normalHours:8,radius:100,onShift:demo.on,units:["Fridge","Fridge storage area","Fridge dessert area","Freezer"],
@@ -119,16 +129,17 @@ const words=e=>/fetch|load failed|network/i.test(e.message)?"No connection. Try 
 const buzz=()=>navigator.vibrate?.(15);
 async function run(b,fn){if(b.classList.contains("busy"))return;b.classList.add("busy");b.disabled=true;try{return await fn()}catch(e){say(words(e),"bad")}finally{b.classList.remove("busy");b.disabled=false}}
 async function refresh(){
+  if(auth.name===BIRU){const who=auth,b=await api({action:"coffee"});if(who!==auth)return;if(!home){tab="Orders"}home={name:BIRU,biru:true,manager:false,staff:[],onShift:[],tasks:[],temps:[]};data=home;beans=b;render();return}
   const who=auth,w=week,[h,d]=await Promise.all([api({action:"load",week:weekKey(0)}),w?api({action:"load",week:weekKey(w)}):null]);
   if(who!==auth||w!==week)return;home=h;data=d||h;if(!edits)draft=null;render();
 }
 
 /* ---------- sign in ---------- */
 function showNames(list){
-  $("names").replaceChildren(...list.map(n=>el("button",{onclick:()=>choose(n)},av(n),n)),el("button",{className:"boss",onclick:()=>choose("Manager")},av("M"),"Manager"));
+  $("names").replaceChildren(...list.map(n=>el("button",{onclick:()=>choose(n)},av(n),n)),el("button",{className:"boss",onclick:()=>choose("Manager")},av("M"),"Manager"),el("button",{className:"boss",style:"background:var(--card);color:var(--ink)",onclick:()=>choose(BIRU)},el("span",{className:"av",style:"background:var(--ink);color:#fff"},"B"),BIRU));
 }
-function choose(n){auth={name:n};pin="";$("who").hidden=true;$("pinbox").hidden=false;$("pinav").textContent=n[0];$("pinname").textContent=n==="Manager"?n:"Hi, "+n;dots();scrollTo(0,0)}
-function dots(){const size=Math.max(auth.name==="Manager"?6:4,pin.length);$("dots").replaceChildren(...Array.from({length:size},(_,i)=>el("i",{className:i<pin.length?"f":""})));$("dots").setAttribute("aria-label",pin.length+" digits entered");$("go").disabled=!pin}
+function choose(n){auth={name:n};pin="";$("who").hidden=true;$("pinbox").hidden=false;$("pinav").textContent=n[0];$("pinname").textContent=n==="Manager"||n===BIRU?n:"Hi, "+n;dots();scrollTo(0,0)}
+function dots(){const size=Math.max(auth.name==="Manager"||auth.name===BIRU?6:4,pin.length);$("dots").replaceChildren(...Array.from({length:size},(_,i)=>el("i",{className:i<pin.length?"f":""})));$("dots").setAttribute("aria-label",pin.length+" digits entered");$("go").disabled=!pin}
 function key(k){if($("go").classList.contains("busy"))return;if(k==="back"){auth=null;$("pinbox").hidden=true;$("who").hidden=false;return}pin=k==="del"?pin.slice(0,-1):(pin+k).slice(0,12);buzz();dots()}
 $("pad").append(...["1","2","3","4","5","6","7","8","9","back","0","del"].map(k=>el("button",{className:k.length>1?"txt":"",onclick:()=>key(k)},k==="back"?"Not me":k==="del"?"Delete":k)));
 addEventListener("keydown",e=>{if($("pinbox").hidden)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("del");else if(e.key==="Enter"&&pin&&e.target.tagName!=="BUTTON")$("go").click()});
@@ -144,7 +155,7 @@ function part(x){const m=/^(\S*?\d+(?::\d+)?\s*(AM|PM)\s*(?:-|TO)\s*\d+(?::\d+)?
   if(m){const h=parseInt(m[1])%12+(/pm/i.test(m[2])?12:0);return{kind:h<12?"am":"pm",time:m[1].replace(/:00/g,"").replace(/\s*(-|TO)\s*/i," – "),place:m[3]}}
   return/OFF/i.test(x)?{kind:"off",time:"Day off",place:""}:/VAC/i.test(x)?{kind:"vac",time:"Vacation",place:""}:{kind:"",time:x||"Not set",place:""}}
 const shiftOf=(d,n,i)=>(d.rota[n]||[])[i]||"";
-const ICON={Clock:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",Rota:"M4 9h16M8 3v4M16 3v4M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1",Checks:"M4 6l2 2 3-3M4 16l2 2 3-3M13 7h7M13 17h7",Report:"M5 20V11M12 20V4M19 20v-6"};
+const ICON={Clock:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",Rota:"M4 9h16M8 3v4M16 3v4M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1",Coffee:"M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3",Orders:"M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4",Checks:"M4 6l2 2 3-3M4 16l2 2 3-3M13 7h7M13 17h7",Report:"M5 20V11M12 20V4M19 20v-6"};
 function icon(d,w){const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");if(w)s.setAttribute("style","width:18px;fill:none;stroke:#fff;stroke-width:3.5");p.setAttribute("d",d);s.append(p);return s}
 function sheet(...kids){const s=$("sheet");document.body.append($("msg"));s.replaceChildren(...kids);if(!s.open)s.showModal()}
 $("sheet").addEventListener("close",()=>document.body.append($("msg")));
@@ -153,9 +164,10 @@ $("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
 function render(){
   if(!home||!$("pinbox").hidden)return;
   $("who").hidden=true;
-  const tabs=home.manager?["Clock","Rota","Checks","Report"]:["Clock","Rota","Checks"];
-  document.querySelector("nav").replaceChildren(...tabs.map(t=>{const b=el("button",{onclick:()=>{tab=t;render();scrollTo(0,0);if(t==="Report")report()}},icon(ICON[t]),t==="Clock"&&home.manager?"Today":t);if(t===tab)b.setAttribute("aria-current","page");return b}));
-  document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==tab;if(!s.hidden)s.replaceChildren(...{Clock:home.manager?todayView:clockView,Rota:rotaView,Checks:checksView,Report:reportView}[tab]())});
+  const tabs=home.biru?["Orders","Coffee"]:home.manager?["Clock","Rota","Checks","Coffee","Report"]:["Clock","Rota","Checks","Coffee"];
+  const wait=beans?beans.orders.filter(o=>o.status===(home.biru?"requested":"out")).length:0;document.title=(wait?"("+wait+") ":"")+"Toga team app";
+  document.querySelector("nav").replaceChildren(...tabs.map(t=>{const b=el("button",{onclick:()=>{tab=t;render();scrollTo(0,0);if(t==="Report")report();if(t==="Coffee"||t==="Orders")loadBeans()}},icon(ICON[t]),t==="Clock"&&home.manager?"Today":home.biru&&t==="Coffee"?"Toga stock":t,wait&&t===(home.biru?"Orders":"Coffee")?el("span",{className:"dot"},String(wait)):null);if(t===tab)b.setAttribute("aria-current","page");return b}));
+  document.querySelectorAll("[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==(tab==="Orders"?"Coffee":tab);if(!s.hidden)s.replaceChildren(...{Clock:home.manager?todayView:clockView,Rota:rotaView,Checks:checksView,Report:reportView,Coffee:coffeeView,Orders:coffeeView}[tab]())});
   $("save").hidden=tab!=="Rota"||!home.manager||!(edits||data.copiedFrom);
   $("saveword").textContent=edits?edits+(edits===1?" change":" changes")+" not saved":"Draft, not saved yet";$("undo").hidden=!edits;
 }
@@ -256,6 +268,87 @@ function newTask(){
 }
 function dropTask(x){const b=el("button",{className:"btn stop"},"Remove task");b.onclick=()=>run(b,async()=>{await api({action:"removeTask",area:x.area,task:x.task});$("sheet").close();await refresh()});
   sheet(el("h1",{},"Remove this task?"),el("p",{className:"mut"},x.area+": "+x.task+". Past records stay in your sheet."),b,el("button",{className:"btn soft",onclick:()=>$("sheet").close()},"Keep it"))}
+/* ---------- coffee ---------- */
+const STEPS=[["requested","Requested"],["accepted","Accepted by Biru"],["processing","Being prepared"],["out","Out for delivery"],["received","Received at Toga"]],TAG={requested:"Waiting for Biru",accepted:"Accepted",processing:"Being prepared",out:"On the way",received:"Received",declined:"Declined",cancelled:"Cancelled"};
+const active=o=>["requested","accepted","processing","out"].includes(o.status);
+const land=n=>(/^Costa Rica/i.exec(n)||[n.split(" ")[0]])[0],short=n=>n.slice(land(n).length).trim()||n,bags=n=>n+(n===1?" bag":" bags");
+const lands=l=>{const g={};l.forEach(c=>(g[land(c.name||c.n)]||=[]).push(c));return Object.entries(g)};
+const coming=n=>beans.orders.filter(active).flatMap(o=>o.items).filter(i=>i.n===n).reduce((a,i)=>a+i.q,0);
+const when=t=>{if(!t)return"";const[d,h]=t.split(" ");return(d===new Date(dubai()).toISOString().slice(0,10)?"":nice(new Date(d+"T00:00Z"))+", ")+h};
+async function loadBeans(hush){try{const b=await api({action:"coffee"});if(hush&&!idle())return;beans=b;if(tab==="Coffee"||tab==="Orders")render()}catch(e){if(!hush)say(words(e),"bad")}}
+const act=(b,body,done)=>run(b,async()=>{beans=await api(body);if($("sheet").open)$("sheet").close();buzz();if(done)say(done,"ok");render()});
+function stepper(v,label,max=999){const i=el("input",{type:"number",min:"0",step:"1",inputMode:"decimal",value:v==null?"":String(v),placeholder:"–","aria-label":label}),bump=n=>()=>{i.value=Math.min(max,Math.max(0,(+i.value||0)+n));i.dispatchEvent(new Event("input"));buzz()};
+  return{i,box:el("div",{className:"mini"},el("button",{type:"button","aria-label":"Less "+label,onclick:bump(-1)},"−"),i,el("button",{type:"button","aria-label":"More "+label,onclick:bump(1)},"+"))}}
+function coffeeView(){
+  if(!beans)return[el("h1",{},"Coffee"),el("p",{className:"mut"},"Loading coffee…")];
+  const view=home.biru?(tab==="Orders"?"orders":"stock"):cof,out=[];
+  if(home.biru)out.push(el("h1",{},view==="orders"?"Orders from Toga":"Stock at Toga"));
+  else{const n=beans.orders.filter(active).length;out.push(el("h1",{},"Coffee"),el("div",{className:"seg"},...[["stock","Stock"],["orders",n?"Orders ("+n+")":"Orders"]].map(([k,t])=>el("button",{"aria-pressed":String(cof===k),onclick:()=>{cof=k;render()}},t))))}
+  return out.concat(view==="orders"?ordersView():stockView());
+}
+function stockView(){
+  const l=beans.items,out=[],isLow=c=>c.stock!==null&&(c.stock===0||(c.low!==null&&c.stock<=c.low)),low=l.filter(isLow);
+  out.push(el("p",{className:"mut",style:"margin:12px 0"},l.reduce((a,c)=>a+(c.stock||0),0)+" bags in stock"+(low.length?" · "+low.length+" running low":"")));
+  if(!home.biru)out.push(el("div",{style:"display:grid;gap:8px;grid-template-columns:"+(beans.canOrder?"1fr 1fr":"1fr")},beans.canOrder?el("button",{className:"btn go",onclick:orderSheet},"Order from Biru"):null,el("button",{className:"btn soft",style:"background:var(--card)",onclick:countSheet},"Count stock")));
+  for(const[g,list]of lands(l))out.push(el("h2",{},g),el("div",{className:"card",style:"padding:4px 16px"},...list.map(c=>{
+    const way=coming(c.name),left=c.perDay&&c.stock?Math.floor(c.stock/c.perDay):null,notes=[c.size,left!==null?"about "+left+(left===1?" day":" days")+" left":"",way?way+" on order":""].filter(Boolean).join(" · ");
+    const inner=[short(c.name),isLow(c)?el("small",{className:"warn"},c.stock===0?"None left":"Running low"):null,notes?el("small",{},notes):c.stock===null?el("small",{},"Not counted yet"):null];
+    const b=el("button",{className:"open","aria-label":"Open a bag of "+c.name,disabled:!c.stock},"Open bag");b.onclick=()=>act(b,{action:"openBag",coffee:c.name},"Bag opened. "+bags(Math.max(0,Math.round((c.stock-1)*10)/10))+" left");
+    return el("div",{className:"bean"},home.manager?el("button",{className:"nm","aria-label":"Edit "+c.name,onclick:()=>beanSheet(c)},...inner.filter(Boolean)):el("div",{className:"nm"},...inner.filter(Boolean)),el("span",{className:"num"},c.stock===null?"–":String(c.stock)),home.biru?null:b)})));
+  if(home.manager)out.push(el("button",{className:"btn",style:"margin-top:14px",onclick:()=>beanSheet(null)},"Add a coffee"),el("p",{className:"mut"},"Tap a coffee's name to set its bag size and when to reorder."));
+  return out;
+}
+function ordersView(){
+  const live=beans.orders.filter(active),old=beans.orders.filter(o=>!active(o)),out=[];
+  if(beans.canOrder)out.push(el("button",{className:"btn go",style:"margin-top:14px",onclick:orderSheet},"Order from Biru"));
+  if(!live.length)out.push(el("p",{className:"mut center",style:"margin:26px 0"},home.biru?"No open orders. New ones show here by themselves.":"No open orders."));
+  out.push(...live.map(o=>orderCard(o,true)));
+  if(old.length)out.push(el("h2",{},"Finished"),...old.map(o=>orderCard(o,false)));
+  return out;
+}
+function orderCard(o,open){
+  const total=o.items.reduce((a,i)=>a+i.q,0),at=STEPS.findIndex(s=>s[0]===o.status),box=el("div",{className:"card order"}),foot=[];
+  const go=(step,text,done,cls="")=>{const b=el("button",{className:"btn "+cls,style:"margin-top:10px"},text);b.onclick=()=>act(b,{action:"orderStep",id:o.id,step},done);return b};
+  if(home.biru){if(o.status==="requested")foot.push(go("accepted","Accept order","Order accepted. Toga can see it.","go"),el("button",{className:"btn soft",style:"margin-top:8px",onclick:()=>closeSheet(o,"declined")},"Can't do this order"));
+    if(o.status==="accepted")foot.push(go("processing","Start preparing","Marked as being prepared.","go"));if(o.status==="processing")foot.push(go("out","Send out for delivery","Marked as out for delivery.","go"))}
+  else if(beans.canOrder){if(o.status==="requested")foot.push(el("a",{className:"btn center",style:"margin-top:10px;text-decoration:none;display:grid;place-items:center",target:"_blank",rel:"noopener",href:"https://wa.me/?text="+encodeURIComponent("Toga coffee order #"+o.id+"\n"+o.items.map(i=>i.q+" x "+i.n).join("\n")+(o.note?"\nNote: "+o.note:"")+"\nPlease accept it here: "+location.origin+location.pathname)},"Tell Biru on WhatsApp"),el("button",{className:"btn soft",style:"margin-top:8px",onclick:()=>closeSheet(o,"cancelled")},"Cancel order"));
+    if(o.status==="out")foot.push(el("button",{className:"btn go",style:"margin-top:10px",onclick:()=>receiveSheet(o)},"It's arrived"))}
+  const got=o.received_items,items=el("ul",{className:"items"},...o.items.map(i=>{const r=got&&got.find(x=>x.n===i.n);return el("li",{},el("span",{},i.n),el("b",{},r&&r.q!==i.q?r.q+" of "+i.q:"× "+i.q))}));
+  box.append(el("div",{className:"bar"},el("div",{},el("h2",{style:"margin:0"},"Order #"+o.id),el("div",{className:"mut"},bags(total)+" · "+o.by+" · "+when(o.requested))),el("span",{className:"tag "+o.status},TAG[o.status])));
+  if(open)box.append(el("ol",{className:"track"},...STEPS.map(([k,t],i)=>el("li",{className:(i<=at?"ok":"")+(i===at?" at":"")},el("span",{},t),el("span",{},when(o[k]))))),items,o.note?el("p",{className:"mut",style:"margin:8px 0 0"},"Note: "+o.note):"",...foot);
+  else box.append(el("details",{style:"margin-top:8px"},el("summary",{className:"mut",style:"cursor:pointer"},"Details"),el("ol",{className:"track"},...STEPS.filter(([k])=>o[k]).map(([k,t])=>el("li",{className:"ok"},el("span",{},t+(k==="received"&&o.received_by?" by "+o.received_by:"")),el("span",{},when(o[k])))),...(o.closed?[el("li",{},el("span",{},TAG[o.status]+(o.reason?": "+o.reason:"")),el("span",{},when(o.closed)))]:[])),items,o.note?el("p",{className:"mut"},"Note: "+o.note):""));
+  return box;
+}
+const shut=()=>el("button",{className:"btn soft",onclick:()=>$("sheet").close()},"Back");
+function orderSheet(){
+  const pick={},total=el("span"),b=el("button",{className:"btn go"},total),note=el("input",{className:"field",style:"margin-top:14px",placeholder:"Note for Biru (optional)","aria-label":"Note for Biru",maxLength:200});let hint=false;
+  const sum=()=>{const n=Object.values(pick).reduce((a,x)=>a+(+x.value||0),0);total.textContent=n?"Send order · "+bags(n):"Choose some coffee";b.disabled=!n};
+  const list=lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g),...l.map(c=>{const way=coming(c.name),need=c.low!==null&&c.target!==null&&c.stock!==null&&c.stock+way<=c.low?Math.max(0,Math.ceil(c.target-c.stock-way)):0;if(need)hint=true;
+    const s=stepper(need,c.name);pick[c.name]=s.i;s.i.oninput=sum;return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name),el("small",{},[c.size,c.stock===null?"Not counted":c.stock+" in stock",way?way+" on order":""].filter(Boolean).join(" · "))),s.box)})]);
+  b.onclick=()=>run(b,async()=>{beans=await api({action:"newOrder",note:note.value,items:Object.entries(pick).map(([n,i])=>({n,q:+i.value||0})).filter(i=>i.q>0)});$("sheet").close();cof="orders";buzz();say("Order sent. Biru can see it now.","ok");render();scrollTo(0,0)});
+  sheet(el("h1",{},"Order from Biru"),el("p",{className:"mut",style:"margin:4px 0 0"},hint?"Filled in with what's running low. Change anything you like.":"Choose how many bags of each."),...list,note,el("div",{className:"stick"},b,shut()));sum();$("sheet").scrollTop=0;
+}
+function countSheet(){
+  const pick={},b=el("button",{className:"btn"},"Save count");
+  b.onclick=()=>{const counts={};beans.items.forEach(c=>{const v=pick[c.name].value;if(v!==""&&+v!==c.stock)counts[c.name]=+v});if(!Object.keys(counts).length)return say("Nothing has changed.");act(b,{action:"countStock",counts},"Stock updated")};
+  sheet(el("h1",{},"Count stock"),el("p",{className:"mut",style:"margin:4px 0 0"},"Enter the unopened bags you have now. Leave out any you didn't count."),...lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g),...l.map(c=>{const s=stepper(c.stock,c.name);pick[c.name]=s.i;return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name),c.size?el("small",{},c.size):""),s.box)})]),el("div",{className:"stick"},b,shut()));$("sheet").scrollTop=0;
+}
+function receiveSheet(o){
+  const pick={},b=el("button",{className:"btn go"},"Add to stock");b.onclick=()=>act(b,{action:"orderStep",id:o.id,step:"received",items:o.items.map(i=>({n:i.n,q:+pick[i.n].value||0}))},"Received and added to stock");
+  sheet(el("h1",{},"What arrived?"),el("p",{className:"mut",style:"margin:4px 0 0"},"Change a number if something is missing."),...o.items.map(i=>{const s=stepper(i.q,i.n);pick[i.n]=s.i;return el("div",{className:"bean"},el("div",{className:"nm"},i.n,el("small",{},i.q+" ordered")),s.box)}),b,shut());
+}
+function closeSheet(o,step){
+  const no=step==="declined",r=el("input",{className:"field",placeholder:no?"Reason, so Toga knows":"Reason (optional)","aria-label":"Reason",maxLength:200}),b=el("button",{className:"btn stop"},no?"Decline order":"Cancel order");
+  b.onclick=()=>no&&!r.value.trim()?say("Add a short reason for Toga.","bad"):act(b,{action:"orderStep",id:o.id,step,reason:r.value},no?"Order declined":"Order cancelled");
+  sheet(el("h1",{style:"margin-bottom:14px"},(no?"Decline":"Cancel")+" order #"+o.id+"?"),r,b,shut());
+}
+function beanSheet(c){
+  const f=(ph,v,num)=>el("input",{className:"field",style:"margin:4px 0 12px",placeholder:ph,value:v??"",type:num?"number":"text",min:"0",maxLength:90}),lab=(t,i)=>el("label",{style:"font-weight:600;font-size:14px"},t,i);
+  const name=f("Coffee name",""),size=f("For example 250 g",c?.size),low=f("For example 2",c?.low,1),target=f("For example 6",c?.target,1),b=el("button",{className:"btn"},"Save");
+  b.onclick=()=>act(b,{action:"saveCoffee",isNew:!c,coffee:c?c.name:name.value,size:size.value,low:low.value,target:target.value},"Saved");
+  const hide=c?el("button",{className:"btn soft",style:"color:var(--stop)"},"Take off the list"):null;if(hide)hide.onclick=()=>{if(hide.dataset.sure)return act(hide,{action:"hideCoffee",coffee:c.name},"Taken off the list");hide.dataset.sure=1;hide.textContent="Tap again to take it off"};
+  sheet(el("h1",{style:"font-size:24px;margin-bottom:14px"},c?c.name:"Add a coffee"),c?"":lab("Name, starting with the country",name),lab("Bag size",size),lab("Reorder when this many bags are left",low),lab("Bags to have after a delivery",target),b,hide,shut());
+}
 /* ---------- report ---------- */
 function totals(){const t={};(hours||[]).forEach(s=>{const r=t[s.name]||={name:s.name,n:0,bad:0,days:{}},h=(s.out-s.in)/36e5;r.n++;if(!s.out||h>16){r.bad++;return}const d=Math.floor((+s.in+144e5)/864e5);r.days[d]=(r.days[d]||0)+h});
   return Object.values(t).map(r=>{const v=Object.values(r.days);return{...r,h:v.reduce((a,x)=>a+x,0),o:v.reduce((a,x)=>a+Math.max(0,x-home.normalHours),0)}}).sort((a,b)=>b.h-a.h)}
@@ -272,7 +365,7 @@ function csv(){const q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replaceAll('"'
 setInterval(()=>{if($("clock"))$("clock").textContent=hhmm()},1000);
 /* keep fresh, but never while someone is typing, choosing or saving */
 const idle=()=>home&&$("pinbox").hidden&&!edits&&!$("sheet").open&&!document.hidden&&!document.querySelector(".busy")&&!["INPUT","SELECT"].includes(document.activeElement.tagName);
-const quiet=()=>{if(idle())refresh().catch(()=>{})};setInterval(quiet,60000);document.addEventListener("visibilitychange",quiet);
+const quiet=()=>{if(idle())refresh().catch(()=>{})};setInterval(quiet,60000);setInterval(()=>{if(idle()&&(tab==="Coffee"||tab==="Orders"))loadBeans(true)},20000);document.addEventListener("visibilitychange",quiet);
 (async()=>{
   $("preview").hidden=!!API_URL;const old=API_URL?keep.get("names"):null;if(old)showNames(old);else $("names").append(el("p",{className:"mut",style:"grid-column:1/-1"},"Loading names…"));
   try{const n=await api({action:"names"});if(API_URL)keep.set("names",n);if(JSON.stringify(n)!==JSON.stringify(old))showNames(n)}
