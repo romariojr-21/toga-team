@@ -55,6 +55,7 @@ th{position:sticky;top:0;background:var(--card);z-index:1;padding:9px 4px}td:fir
 /* checks and report */
 .prog{height:10px;background:#ededef;border-radius:9px;overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;background:var(--go);border-radius:9px;transition:width .4s}
 .task{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 0;border-top:1px solid #ededef;opacity:1!important}.task .box{width:30px;height:30px;border-radius:10px;border:2px solid #97979c;flex:none;display:grid;place-items:center;color:#fff}.task.done .box{background:var(--go);border-color:var(--go)}.task small{display:block;color:var(--mut)}
+.redo{flex:none;margin-left:auto;background:#ededef;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600}.kill{flex:none;width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--mut)}.line{display:flex;align-items:center;gap:6px;border-top:1px solid #ededef}.line:first-child,.line .task{border-top:0}.tick{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600}.tick input{width:24px;height:24px;accent-color:var(--go)}
 .step{display:grid;grid-template-columns:58px 1fr 58px;gap:10px;margin:12px 0}.step button{background:#ededef;border-radius:16px;font-size:26px;height:62px}.step input{width:100%;text-align:center;font:400 30px var(--head);border:0;background:#f6f6f7;border-radius:16px}
 .log{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ededef;font-size:14px}.log .warm{color:var(--stop);font-weight:700}
 .field{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px}
@@ -93,17 +94,19 @@ const keep={get(k){try{return JSON.parse(localStorage.getItem("toga_"+k))}catch(
 let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="";
 
 /* ---------- preview data (no real staff) ---------- */
-const demo={on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
+const demo={extra:[["Ali","Check the washroom",true,true]],on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
 function demoApi(q){
   if(q.action==="names")return people;const time=hhmm();
   if(q.action==="clock"){demo.on=q.direction==="in"?[...demo.on,q.name]:demo.on.filter(n=>n!==q.name);return{time,metres:0}}
   if(q.action==="saveRota"){demo.weeks[q.week]=q.rows;return true}
   if(q.action==="tick"){demo.done[q.task]={by:q.name,time};return true}
+  if(q.action==="addTask"){demo.extra.push([q.area,q.task,true,q.repeat]);return true}
+  if(q.action==="removeTask"){demo.extra=demo.extra.filter(x=>x[1]!==q.task);return true}
   if(q.action==="temp"){demo.temps.push({time,unit:q.unit,celsius:q.celsius,by:q.name,status:+q.celsius>(q.unit==="Freezer"?-18:5)?"TOO WARM":"OK"});return true}
   if(q.action==="report")return[{name:"Ali",in:String(Date.now()-36e6),out:String(Date.now())},{name:"Bea",in:String(Date.now()-24e6),out:String(Date.now())}];
   const A="7:15AM-3:30PM BAR",P="3:00PM-11:00PM WAITER 3",O="DAYOFF",base={Ali:[A,A,A,O,A,A,A],Bea:[P,P,O,P,P,P,P],Cara:[O,A,A,A,P,P,P],Dan:[P,O,P,P,A,A,A],Eva:Array(7).fill("VACATION")};
   return{name:q.name,manager:q.name==="Manager",staff:people.map((name,i)=>({name,role:roles[i]})),rota:demo.weeks[q.week]||base,copiedFrom:null,normalHours:8,radius:100,onShift:demo.on,units:["Fridge","Fridge storage area","Fridge dessert area","Freezer"],
-    tasks:[["Opening","Wipe counters and tables"],["Opening","Dial in espresso"],["Closing","Clean the espresso machine"]].map(([area,task])=>({area,task,done:demo.done[task]||null})),temps:demo.temps};
+    tasks:[["Opening","Wipe counters and tables"],["Opening","Dial in espresso"],["Closing","Clean the espresso machine"],...demo.extra].filter(x=>!x[2]||q.name==="Manager"||x[0]===q.name).map(([area,task,person,repeat])=>({area,task,person,repeat,count:demo.done[task]?1:0,done:demo.done[task]||null})),temps:demo.temps};
 }
 async function api(body){
   if(!API_URL)return demoApi({...auth,...body});
@@ -111,7 +114,7 @@ async function api(body){
   const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data;
 }
 let timer;
-function say(text,kind=""){const m=$("msg");m.hidden=true;m.textContent=text;m.className=kind;void m.offsetWidth;m.hidden=false;clearTimeout(timer);timer=setTimeout(()=>m.hidden=true,kind==="bad"?6000:3500)}
+function say(text,kind=""){const m=$("msg");($("sheet").open?$("sheet"):document.body).append(m);m.hidden=true;m.textContent=text;m.className=kind;void m.offsetWidth;m.hidden=false;clearTimeout(timer);timer=setTimeout(()=>m.hidden=true,kind==="bad"?6000:3500)}
 const words=e=>/fetch|load failed|network/i.test(e.message)?"No connection. Try again.":e.message;
 const buzz=()=>navigator.vibrate?.(15);
 async function run(b,fn){if(b.classList.contains("busy"))return;b.classList.add("busy");b.disabled=true;try{return await fn()}catch(e){say(words(e),"bad")}finally{b.classList.remove("busy");b.disabled=false}}
@@ -143,7 +146,8 @@ function part(x){const m=/^(\S*?\d+(?::\d+)?\s*(AM|PM)\s*(?:-|TO)\s*\d+(?::\d+)?
 const shiftOf=(d,n,i)=>(d.rota[n]||[])[i]||"";
 const ICON={Clock:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",Rota:"M4 9h16M8 3v4M16 3v4M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1",Checks:"M4 6l2 2 3-3M4 16l2 2 3-3M13 7h7M13 17h7",Report:"M5 20V11M12 20V4M19 20v-6"};
 function icon(d,w){const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(s.namespaceURI,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");if(w)s.setAttribute("style","width:18px;fill:none;stroke:#fff;stroke-width:3.5");p.setAttribute("d",d);s.append(p);return s}
-function sheet(...kids){const s=$("sheet");s.replaceChildren(...kids);if(!s.open)s.showModal()}
+function sheet(...kids){const s=$("sheet");document.body.append($("msg"));s.replaceChildren(...kids);if(!s.open)s.showModal()}
+$("sheet").addEventListener("close",()=>document.body.append($("msg")));
 $("sheet").onclick=e=>{if(e.target===$("sheet"))$("sheet").close()};
 
 function render(){
@@ -223,11 +227,20 @@ $("saveit").onclick=()=>run($("saveit"),async()=>{const all=Object.fromEntries(d
   await api({action:"saveRota",week:weekKey(week),rows:all});data.rota=all;data.copiedFrom=null;if(!week)home.rota=all;draft=null;edits=0;buzz();say("Rota saved. Staff can see it now.","ok");render()});
 /* ---------- checks ---------- */
 function checksView(){
-  const t=home.tasks,n=t.filter(x=>x.done).length;
+  const boss=home.manager,off=x=>x.person&&["off","vac"].includes(part(shiftOf(home,x.area,wd())).kind);
+  const all=home.tasks,t=all.filter(x=>!boss||!off(x)),n=t.filter(x=>x.done).length;
   const out=[el("h1",{},"Today's checks"),el("div",{className:"prog",role:"progressbar","aria-valuenow":String(n),"aria-valuemax":String(t.length),"aria-label":"Checks done",style:"background:#fff"},el("i",{style:"width:"+(t.length?n/t.length*100:0)+"%"})),el("p",{className:"mut",style:"margin:0"},n===t.length&&n?"All done. Nice work!":n+" of "+t.length+" done")];
-  for(const g of new Set(t.map(x=>x.area)))out.push(el("h2",{},g),el("div",{className:"card",style:"padding:4px 18px"},...t.filter(x=>x.area===g).map((x,i)=>{
-    const b=el("button",{className:"task"+(x.done?" done":""),style:i?"":"border:0",disabled:!!x.done},el("span",{className:"box"},x.done?icon("M5 13l4 4L19 7",1):null),el("span",{},x.task,x.done?el("small",{},x.done.by+" at "+x.done.time):null));
-    b.onclick=async()=>{x.done={by:home.name,time:hhmm()};buzz();render();try{await api({action:"tick",area:x.area,task:x.task})}catch(e){x.done=null;render();say(words(e),"bad")}};return b})));
+  const line=x=>{
+    const note=x.done?(x.repeat&&x.count>1?x.count+" times today, last ":x.repeat?"Last checked ":x.person?"Done ":x.done.by+" ")+"at "+x.done.time:x.repeat?"Several times a day":null;
+    const send=async()=>{const was=x.done,c=x.count;x.done={by:home.name,time:hhmm()};x.count=(c||0)+1;buzz();render();try{await api({action:"tick",area:x.area,task:x.task})}catch(e){x.done=was;x.count=c;render();say(words(e),"bad")}};
+    const b=el("button",{className:"task"+(x.done?" done":""),disabled:!!x.done||(boss&&x.person),onclick:send},el("span",{className:"box"},x.done?icon("M5 13l4 4L19 7",1):null),el("span",{},x.task,note?el("small",{},note):null));
+    return el("div",{className:"line"},b,x.repeat&&x.done&&!boss?el("button",{className:"redo","aria-label":x.task+" again",onclick:send},"Again"):null,boss&&x.person?el("button",{className:"kill","aria-label":"Remove "+x.task+" from "+x.area,onclick:()=>dropTask(x)},"×"):null)};
+  const block=(title,list,note)=>out.push(el("div",{className:"bar",style:"margin:26px 0 10px"},el("h2",{style:"margin:0"},title),note?el("span",{className:"mut"},note):null),el("div",{className:"card",style:"padding:4px 18px"},...list.map(line)));
+  const own=all.filter(x=>x.person);
+  if(!boss&&own.length)block("Your tasks",own);
+  for(const g of new Set(all.filter(x=>!x.person).map(x=>x.area)))block(g,all.filter(x=>!x.person&&x.area===g));
+  if(boss){for(const s of home.staff){const l=own.filter(x=>x.area===s.name);if(l.length)block(s.name,l,off(l[0])?part(shiftOf(home,s.name,wd())).time+" today":"")}
+    out.push(el("button",{className:"btn",style:"margin-top:14px",onclick:newTask},"Give someone a task"))}
   const units=home.units||["Fridge","Freezer"];if(!units.includes(unit))unit=units[0];
   const box=el("input",{type:"number",step:"0.1",value:/freezer/i.test(unit)?"-18":"4","aria-label":"Temperature in °C"}),bump=n=>()=>{box.value=Math.round(((+box.value||0)+n)*10)/10;buzz()},b=el("button",{className:"btn"},"Record temperature");
   b.onclick=()=>run(b,async()=>{await api({action:"temp",unit,celsius:box.value});say(unit+" recorded","ok");await refresh()});
@@ -236,6 +249,13 @@ function checksView(){
     ...home.temps.slice().reverse().map((x,i)=>el("div",{className:"log",style:i?"":"margin-top:14px"},el("span",{},x.time+" · "+x.unit+" · "+x.by),el("span",{className:x.status==="OK"?"":"warm"},x.celsius+"°C"+(x.status==="OK"?"":" too warm"))))));
   return out;
 }
+function newTask(){
+  const who=el("select",{className:"field","aria-label":"Staff member"},new Option("Choose a person",""),...home.staff.map(s=>new Option(s.name,s.name))),what=el("input",{className:"field",style:"margin-top:10px",placeholder:"Task, for example Wipe tables","aria-label":"Task",maxLength:80}),again=el("input",{type:"checkbox"}),b=el("button",{className:"btn"},"Add task");
+  b.onclick=()=>who.value&&what.value.trim()?run(b,async()=>{await api({action:"addTask",area:who.value,task:what.value.trim(),repeat:again.checked});$("sheet").close();say("Task added for "+who.value,"ok");await refresh()}):say("Choose a person and type the task.","bad");
+  sheet(el("h1",{style:"margin-bottom:14px"},"Give someone a task"),who,what,el("label",{className:"tick"},again,"Done several times a day"),b,el("button",{className:"btn soft",onclick:()=>$("sheet").close()},"Cancel"));
+}
+function dropTask(x){const b=el("button",{className:"btn stop"},"Remove task");b.onclick=()=>run(b,async()=>{await api({action:"removeTask",area:x.area,task:x.task});$("sheet").close();await refresh()});
+  sheet(el("h1",{},"Remove this task?"),el("p",{className:"mut"},x.area+": "+x.task+". Past records stay in your sheet."),b,el("button",{className:"btn soft",onclick:()=>$("sheet").close()},"Keep it"))}
 /* ---------- report ---------- */
 function totals(){const t={};(hours||[]).forEach(s=>{const r=t[s.name]||={name:s.name,n:0,bad:0,days:{}},h=(s.out-s.in)/36e5;r.n++;if(!s.out||h>16){r.bad++;return}const d=Math.floor((+s.in+144e5)/864e5);r.days[d]=(r.days[d]||0)+h});
   return Object.values(t).map(r=>{const v=Object.values(r.days);return{...r,h:v.reduce((a,x)=>a+x,0),o:v.reduce((a,x)=>a+Math.max(0,x-home.normalHours),0)}}).sort((a,b)=>b.h-a.h)}
