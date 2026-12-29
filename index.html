@@ -325,7 +325,7 @@ function orderSheet(){
   const sum=()=>{const n=Object.values(pick).reduce((a,x)=>a+(+x.value||0),0);total.textContent=n?"Send order · "+bags(n):"Choose some coffee";b.disabled=!n};
   const list=lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g),...l.map(c=>{const way=coming(c.name),need=c.low!==null&&c.target!==null&&c.stock!==null&&c.stock+way<=c.low?Math.max(0,Math.ceil(c.target-c.stock-way)):0;if(need)hint=true;
     const s=stepper(need,c.name);pick[c.name]=s.i;s.i.oninput=sum;return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name),el("small",{},[c.size,c.stock===null?"Not counted":c.stock+" in stock",way?way+" on order":""].filter(Boolean).join(" · "))),s.box)})]);
-  b.onclick=()=>run(b,async()=>{beans=await api({action:"newOrder",note:note.value,items:Object.entries(pick).map(([n,i])=>({n,q:+i.value||0})).filter(i=>i.q>0)});$("sheet").close();cof="orders";buzz();say("Order sent. Biru can see it now.","ok");render();scrollTo(0,0)});
+  b.onclick=()=>run(b,async()=>{beans=await api({action:"newOrder",note:note.value,items:Object.entries(pick).map(([n,i])=>({n,q:+i.value||0})).filter(i=>i.q>0)});$("sheet").close();cof="orders";buzz();say(beans.emailed?"Order sent. Biru has been emailed.":"Order sent. Tell Biru on WhatsApp too.","ok");render();scrollTo(0,0)});
   sheet(el("h1",{},"Order from Biru"),el("p",{className:"mut",style:"margin:4px 0 0"},hint?"Filled in with what's running low. Change anything you like.":"Choose how many bags of each."),...list,note,el("div",{className:"stick"},b,shut()));sum();$("sheet").scrollTop=0;
 }
 function countSheet(){
