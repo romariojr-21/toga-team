@@ -56,7 +56,9 @@ th{position:sticky;top:0;background:var(--card);z-index:1;padding:9px 4px}td:fir
 .prog{height:10px;background:#ededef;border-radius:9px;overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;background:var(--go);border-radius:9px;transition:width .4s}
 .task{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 0;border-top:1px solid #ededef;opacity:1!important}.task .box{width:30px;height:30px;border-radius:10px;border:2px solid #97979c;flex:none;display:grid;place-items:center;color:#fff}.task.done .box{background:var(--go);border-color:var(--go)}.task small{display:block;color:var(--mut)}
 .redo{flex:none;margin-left:auto;background:#ededef;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600}.kill{flex:none;width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--mut)}.line{display:flex;align-items:center;gap:6px;border-top:1px solid #ededef}.line:first-child,.line .task{border-top:0}.tick{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600}.tick input{width:24px;height:24px;accent-color:var(--go)}
-.bean{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ededef}.bean:first-child{border:0}.bean .nm{flex:1;min-width:0;text-align:left;font-weight:600;font-size:15px;line-height:1.25}.bean small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:3px}.bean small.warn{color:var(--stop);font-weight:700}.num{font:400 23px/1 var(--head);text-align:right;white-space:nowrap}.use{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f3f3f4;border-radius:14px;padding:10px 12px;margin:10px 0 4px}.use .mut{font-size:12px}.use b{font:400 20px/1.25 var(--head);white-space:nowrap}.use+.bean{border:0}.bean small.used{color:var(--go);font-weight:700}.gram{display:flex;align-items:center;flex:none;background:#ededef;border-radius:14px;padding-right:14px;font-weight:600}.gram input{width:92px;height:48px;border:0;background:none;text-align:right;font-weight:700;font-size:18px;padding:0 6px;appearance:textfield;-moz-appearance:textfield}.gram input::-webkit-inner-spin-button{display:none}
+.bean{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ededef}.bean:first-child{border:0}.bean .nm{flex:1;min-width:0;text-align:left;font-weight:600;font-size:15px;line-height:1.25}.bean small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:3px}.bean small.warn{color:var(--stop);font-weight:700}.num{font:400 23px/1 var(--head);text-align:right;white-space:nowrap}.use{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f3f3f4;border-radius:14px;padding:10px 12px;margin:10px 0 4px}.use .mut{font-size:12px}.use b{font:400 20px/1.25 var(--head);white-space:nowrap}.use+.bean{border:0}.bean small.used{color:var(--go);font-weight:700}.inv{padding:13px 0;border-top:1px solid #ededef}.inv:first-child{border:0}.inv .nm{font-weight:600;font-size:15px;line-height:1.25}.cols{display:grid;grid-template-columns:1fr 1fr 1fr 104px;gap:8px;align-items:end;margin-top:8px}.cols .mut{font-size:12px}.cols b{display:block;font-size:15px;white-space:nowrap;min-height:44px;line-height:44px}.cols b.go{color:var(--go)}.cols b.warn{color:var(--stop)}.cols .gram{border:2px solid #c9c9ce;background:#fff;padding-right:9px}.cols .gram.done{border-color:var(--go)}.cols .gram input{width:100%;min-width:0;height:40px;font-size:16px}
+.keep{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:3;margin-top:16px;box-shadow:0 6px 18px #0003}.keep:disabled{opacity:1;background:#77777c}
+.gram{display:flex;align-items:center;flex:none;background:#ededef;border-radius:14px;padding-right:14px;font-weight:600}.gram input{width:92px;height:48px;border:0;background:none;text-align:right;font-weight:700;font-size:18px;padding:0 6px;appearance:textfield;-moz-appearance:textfield}.gram input::-webkit-inner-spin-button{display:none}
 .mini{display:flex;align-items:center;flex:none;background:#ededef;border-radius:14px}.mini button{width:42px;height:44px;font-size:22px}.mini input{width:44px;height:44px;border:0;background:none;text-align:center;font-weight:700;font-size:17px;appearance:textfield;-moz-appearance:textfield}.mini input::-webkit-inner-spin-button{display:none}
 .track{list-style:none;margin:14px 0 4px;padding:0}.track li{position:relative;padding:0 0 16px 34px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}.track li::before{content:"";position:absolute;left:4px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #c3c3c8}.track li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:-3px;width:3px;background:#dcdce0}.track li.ok{color:var(--ink);font-weight:600}.track li.ok::before{background:var(--go);border-color:var(--go)}.track li.ok:not(:last-child)::after{background:var(--go)}.track li.at::before{box-shadow:0 0 0 5px #1c6b4730}
 .tag{border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;background:var(--am)}.tag.requested{background:var(--pm)}.tag.out{background:var(--off)}.tag.received{background:var(--vac)}.tag.declined,.tag.cancelled{background:#e3e3e6}.order{margin-top:12px}.items{margin:10px 0 0;padding:0;list-style:none;font-size:15px}.items li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.items b{white-space:nowrap}
@@ -96,10 +98,10 @@ const weekKey=w=>new Date((dayNo()-wd()+7*w)*864e5).toISOString().slice(0,10);
 const dateOf=(w,i)=>new Date((dayNo()-wd()+7*w+i)*864e5),nice=d=>new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}).format(d);
 const hhmm=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dubai",hour:"2-digit",minute:"2-digit"}).format(Date.now());
 const keep={get(k){try{return JSON.parse(localStorage.getItem("toga_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("toga_"+k,JSON.stringify(v))}catch(e){}}};
-let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="",beans=null,cof="stock";const BIRU="Biru Roastery";
+let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="",beans=null,cof="stock",past=null,closing={};const BIRU="Biru Roastery";
 
 /* ---------- preview data (no real staff) ---------- */
-const demo={beans:{items:["Brazil Sample Natural","Colombia Sample Washed","Ethiopia Sample Natural"].map((name,i)=>({name,size:"",stock:[5200,850,3000][i],low:1000,target:5000,perDay:null})),orders:[]},extra:[["Ali","Check the washroom",true,true]],on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
+const demo={beans:{items:["Brazil Sample Natural","Colombia Sample Washed","Ethiopia Sample Natural"].map((name,i)=>({name,size:"",stock:[5200,850,3000][i],low:1000,target:5000,usedToday:0,usedWeek:0,day:{open:[5200,850,3000][i],got:0,close:null},perDay:null})),today:new Date(Date.now()).toISOString().slice(0,10),orders:[]},extra:[["Ali","Check the washroom",true,true]],on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
 function demoApi(q){
   if(q.action==="names")return people;const time=hhmm();
   if(q.action==="clock"){demo.on=q.direction==="in"?[...demo.on,q.name]:demo.on.filter(n=>n!==q.name);return{time,metres:0}}
@@ -109,7 +111,8 @@ function demoApi(q){
   if(q.action==="removeTask"){demo.extra=demo.extra.filter(x=>x[1]!==q.task);return true}
   if(q.action==="temp"){demo.temps.push({time,unit:q.unit,celsius:q.celsius,by:q.name,status:+q.celsius>(q.unit==="Freezer"?-18:5)?"TOO WARM":"OK"});return true}
   const B=demo.beans,bean=n=>B.items.find(c=>c.name===n),ts=()=>new Date(dubai()).toISOString().slice(0,16).replace("T"," "),bv=()=>({...structuredClone(B),name:q.name,biru:q.name===BIRU,canOrder:q.name!==BIRU});
-  if(q.action==="countStock")for(const n in q.counts){const c=bean(n),d=Math.max(0,c.stock-q.counts[n]);c.usedToday=(c.usedToday||0)+d;c.usedWeek=(c.usedWeek||0)+d;c.stock=q.counts[n]}
+  if(q.action==="countStock")for(const n in q.counts){const c=bean(n),d=Math.max(0,c.stock-q.counts[n]);c.usedToday=(c.usedToday||0)+d;c.usedWeek=(c.usedWeek||0)+d;c.stock=c.day.close=q.counts[n]}
+  if(q.action==="coffeeDay")return{day:q.day,items:B.items.map(c=>({name:c.name,day:{open:null,got:0,close:null}}))};
   if(q.action==="newOrder")B.orders.unshift({id:String(B.orders.length+1),by:q.name,items:q.items,note:q.note,status:"requested",requested:ts()});
   if(q.action==="orderStep"){const o=B.orders.find(x=>x.id===q.id);o.status=q.step;o[q.step]=ts();if(q.reason)o.reason=q.reason;if(q.step==="received"){o.received_items=q.items;q.items.forEach(i=>bean(i.n).stock+=i.q*1000)}else if(/ed$/.test(q.step)&&/^(declined|cancelled)$/.test(q.step))o.closed=ts()}
   if(["coffee","openBag","countStock","newOrder","orderStep","saveCoffee","hideCoffee"].includes(q.action))return bv();
@@ -148,7 +151,7 @@ $("go").onclick=()=>run($("go"),async()=>{
   try{await refresh();pin="";$("msg").hidden=true;$("pinbox").hidden=true;$("exit").hidden=false;document.querySelector("nav").hidden=false;render();scrollTo(0,0)}
   catch(e){pin="";const d=$("dots");dots();d.classList.remove("bad");void d.offsetWidth;d.classList.add("bad");throw e}
 }).then(()=>{if(!pin)$("go").disabled=!pin});
-$("exit").onclick=()=>edits?say("Save or undo your rota changes first.","bad"):location.reload();
+$("exit").onclick=()=>Object.keys(closing).length?say("Save your closing count first.","bad"):edits?say("Save or undo your rota changes first.","bad"):location.reload();
 
 /* ---------- shared pieces ---------- */
 function part(x){const m=/^(\S*?\d+(?::\d+)?\s*(AM|PM)\s*(?:-|TO)\s*\d+(?::\d+)?\s*(?:AM|PM))\s*(.*)$/i.exec(x||"");
@@ -283,14 +286,14 @@ function coffeeView(){
   if(!beans)return[el("h1",{},"Coffee"),el("p",{className:"mut"},"Loading coffee…")];
   const view=home.biru?(tab==="Orders"?"orders":"stock"):cof,out=[];
   if(home.biru)out.push(el("h1",{},view==="orders"?"Orders from Toga":"Stock at Toga"));
-  else{const n=beans.orders.filter(active).length;out.push(el("h1",{},"Coffee"),el("div",{className:"seg"},...[["stock","Stock"],["orders",n?"Orders ("+n+")":"Orders"]].map(([k,t])=>el("button",{"aria-pressed":String(cof===k),onclick:()=>{cof=k;render()}},t))))}
-  return out.concat(view==="orders"?ordersView():stockView());
+  else{const n=beans.orders.filter(active).length;out.push(el("h1",{},"Coffee"),el("div",{className:"seg"},...[["stock","Stock"],["daily","Daily inventory"],["orders",n?"Orders ("+n+")":"Orders"]].map(([k,t])=>el("button",{"aria-pressed":String(cof===k),onclick:()=>{cof=k;render()}},t))))}
+  return out.concat(view==="orders"?ordersView():view==="daily"?dailyView():stockView());
 }
 function stockView(){
   const l=beans.items,out=[],isLow=c=>c.stock!==null&&(c.stock===0||(c.low!==null&&c.stock<=c.low)),low=l.filter(isLow);
   out.push(el("p",{className:"mut",style:"margin:12px 0"},low.length?low.length+(low.length===1?" coffee":" coffees")+" running low":"Stock and use for each origin"));
   const sumOf=(list,k)=>list.reduce((a,c)=>a+(c[k]||0),0);
-  if(!home.biru)out.push(el("div",{style:"display:grid;gap:8px;grid-template-columns:"+(beans.canOrder?"1fr 1fr":"1fr")},beans.canOrder?el("button",{className:"btn go",onclick:orderSheet},"Order from Biru"):null,el("button",{className:"btn soft",style:"background:var(--card)",onclick:countSheet},"Count stock")));
+  if(!home.biru)out.push(el("div",{style:"display:grid;gap:8px;grid-template-columns:"+(beans.canOrder?"1fr 1fr":"1fr")},beans.canOrder?el("button",{className:"btn go",onclick:orderSheet},"Order from Biru"):null,el("button",{className:"btn soft",style:"background:var(--card)",onclick:()=>{cof="daily";past=null;render();scrollTo(0,0)}},"Closing count")));
   for(const[g,list]of lands(l))out.push(el("h2",{},g),el("div",{className:"card",style:"padding:4px 16px"},el("div",{className:"use"},...[["In stock","stock"],["Used today","usedToday"],["Last 7 days","usedWeek"]].map(([t,k])=>el("div",{},el("div",{className:"mut"},t),el("b",{},list.every(c=>c.stock===null)?"–":mass(sumOf(list,k)))))),...list.map(c=>{
     const way=coming(c.name),left=c.perDay&&c.stock?Math.floor(c.stock/c.perDay):null,notes=[c.usedToday?gr(c.usedToday)+" used today":"",left!==null?"about "+left+(left===1?" day":" days")+" left":"",way?kg(way)+" on order":""].filter(Boolean).join(" · ");
     const inner=[short(c.name),isLow(c)?el("small",{className:"warn"},c.stock===0?"None left":"Running low"):null,notes?el("small",{},notes):c.stock===null?el("small",{},"Not counted yet"):null];
@@ -328,14 +331,25 @@ function orderSheet(){
   b.onclick=()=>run(b,async()=>{beans=await api({action:"newOrder",note:note.value,items:Object.entries(pick).map(([n,i])=>({n,q:+i.value||0})).filter(i=>i.q>0)});$("sheet").close();cof="orders";buzz();say(beans.emailed?"Order sent. Biru has been emailed.":"Order sent. Tell Biru on WhatsApp too.","ok");render();scrollTo(0,0)});
   sheet(el("h1",{},"Order from Biru"),el("p",{className:"mut",style:"margin:4px 0 0"},hint?"In kilograms. Filled in with what's running low, and you can change anything.":"Choose how many kilograms of each."),...list,note,el("div",{className:"stick"},b,shut()));sum();$("sheet").scrollTop=0;
 }
-function countSheet(){
-  const pick={},b=el("button",{className:"btn"},"Save count"),tell={},per={};
-  const diff=c=>{const v=pick[c.name].value;return v===""||c.stock===null?null:c.stock-Math.round(+v)};
-  const sum=()=>{const t={};beans.items.forEach(c=>{const d=diff(c),x=tell[c.name],g=land(c.name);if(d>0)t[g]=(t[g]||0)+d;x.className=d>0?"used":d<0?"warn":"";
-    x.textContent=c.stock===null?(pick[c.name].value===""?"First count":"Starting stock"):d>0?"Used "+gr(d):d<0?gr(-d)+" more than expected. Check it":"Was "+gr(c.stock)});for(const g in per)per[g].textContent=t[g]?mass(t[g])+" used":""};
-  b.onclick=()=>{const counts={};beans.items.forEach(c=>{const v=pick[c.name].value;if(v!==""&&+v!==c.stock)counts[c.name]=+v});if(!Object.keys(counts).length)return say("Nothing has changed.");act(b,{action:"countStock",counts},"Stock saved")};
-  const list=lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g,per[g]=el("span",{style:"color:var(--go)"})),...l.map(c=>{const i=el("input",{type:"number",min:"0",max:"99999",step:"1",inputMode:"numeric",value:c.stock==null?"":String(c.stock),placeholder:"–","aria-label":c.name+" in grams",onfocus:e=>e.target.select(),oninput:sum});pick[c.name]=i;tell[c.name]=el("small");return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name),tell[c.name]),el("label",{className:"gram"},i,"g"))})]);
-  sheet(el("h1",{},"Count stock"),el("p",{className:"mut",style:"margin:4px 0 0"},"Weigh what's left and type the grams, open bags included. The app works out what was used."),...list,el("div",{className:"stick"},b,shut()));sum();$("sheet").scrollTop=0;
+/* Staff type only the closing. Opening is yesterday's closing, and used is worked out. */
+function dailyView(){
+  const now=!past,date=past?past.day:beans.today,items=past?past.items:beans.items,show=v=>v===null||v===undefined?"–":gr(v),out=[],cells={},heads={},d8=new Date(date+"T00:00Z");
+  const move=n=>e=>run(e.currentTarget,async()=>{const d=new Date(d8.getTime()+n*864e5).toISOString().slice(0,10);past=d>=beans.today?null:await api({action:"coffeeDay",day:d});render()});
+  out.push(el("div",{className:"bar",style:"margin-top:14px"},el("button",{className:"pill","aria-label":"Day before",onclick:move(-1)},"‹"),el("div",{className:"center"},el("h2",{style:"margin:0"},now?"Today":DAYS[d8.getUTCDay()]),el("div",{className:"mut"},(now?DAYS[d8.getUTCDay()]+" ":"")+nice(d8))),el("button",{className:"pill","aria-label":"Day after",disabled:now,onclick:move(1)},"›")),
+    el("p",{className:"mut center",style:"margin:10px 0 0"},now?"Type the grams left at closing. It becomes tomorrow's opening by itself.":items.some(c=>c.day.close!==null)?"Past days can't be changed.":"No closing count was saved on this day."));
+  const val=c=>{if(!now)return c.day.close;const v=closing[c.name];return v===undefined?c.day.close:v===""?null:Math.round(+v)};
+  const paint=()=>{const t={};let n=0;items.forEach(c=>{const v=val(c),r=c.day,u=v===null||r.open===null?null:r.open+r.got-v,x=cells[c.name],g=land(c.name);if(v!==null)n++;if(u>0)t[g]=(t[g]||0)+u;
+      x.textContent=u===null?"–":u<0?"Check":gr(u);x.className=u>0?"go":u<0?"warn":"";x.title=u<0?gr(-u)+" more than expected":""});
+    for(const g in heads)heads[g].textContent=t[g]?mass(t[g])+" used":"";save.textContent="Save closing · "+n+" of "+items.length+" counted";save.disabled=!Object.values(closing).some(v=>v!=="")};
+  const save=el("button",{className:"btn keep"});
+  save.onclick=()=>run(save,async()=>{const counts={};for(const n in closing)if(closing[n]!=="")counts[n]=+closing[n];beans=await api({action:"countStock",counts});closing={};buzz();say("Closing saved. It's the next opening.","ok");render()}).then(()=>{if(now&&save.isConnected)paint()});
+  for(const[g,list]of lands(items))out.push(el("div",{className:"bar",style:"margin:22px 2px 10px"},el("h2",{style:"margin:0"},g),heads[g]=el("span",{style:"color:var(--go);font-weight:700"})),el("div",{className:"card",style:"padding:2px 16px"},...list.map(c=>{
+    const r=c.day,v=val(c);let last;
+    if(now){const i=el("input",{type:"number",min:"0",max:"99999",step:"1",inputMode:"numeric",value:v===null?"":String(v),placeholder:"–","aria-label":c.name+" closing grams",onfocus:e=>e.target.select()}),box=el("label",{className:"gram"+(r.close!==null&&closing[c.name]===undefined?" done":"")},i,"g");
+      i.oninput=()=>{if(i.value===""&&r.close===null)delete closing[c.name];else closing[c.name]=i.value;box.classList.remove("done");paint()};last=el("div",{},el("span",{className:"mut"},"Closing"),box)}
+    else last=el("div",{},el("span",{className:"mut"},"Closing"),el("b",{},show(r.close)));
+    return el("div",{className:"inv"},el("div",{className:"nm"},short(c.name)),el("div",{className:"cols"},el("div",{},el("span",{className:"mut"},"Opening"),el("b",{},show(r.open))),el("div",{},el("span",{className:"mut"},"Received"),el("b",{},r.got?gr(r.got):"–")),el("div",{},el("span",{className:"mut"},"Used"),cells[c.name]=el("b")),last))})));
+  if(now)out.push(save);paint();return out;
 }
 function receiveSheet(o){
   const pick={},b=el("button",{className:"btn go"},"Add to stock");b.onclick=()=>act(b,{action:"orderStep",id:o.id,step:"received",items:o.items.map(i=>({n:i.n,q:+pick[i.n].value||0}))},"Received and added to stock");
