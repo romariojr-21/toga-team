@@ -56,8 +56,8 @@ th{position:sticky;top:0;background:var(--card);z-index:1;padding:9px 4px}td:fir
 .prog{height:10px;background:#ededef;border-radius:9px;overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;background:var(--go);border-radius:9px;transition:width .4s}
 .task{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 0;border-top:1px solid #ededef;opacity:1!important}.task .box{width:30px;height:30px;border-radius:10px;border:2px solid #97979c;flex:none;display:grid;place-items:center;color:#fff}.task.done .box{background:var(--go);border-color:var(--go)}.task small{display:block;color:var(--mut)}
 .redo{flex:none;margin-left:auto;background:#ededef;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600}.kill{flex:none;width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--mut)}.line{display:flex;align-items:center;gap:6px;border-top:1px solid #ededef}.line:first-child,.line .task{border-top:0}.tick{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600}.tick input{width:24px;height:24px;accent-color:var(--go)}
-.bean{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ededef}.bean:first-child{border:0}.bean .nm{flex:1;min-width:0;text-align:left;font-weight:600;font-size:15px;line-height:1.25}.bean small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:3px}.bean small.warn{color:var(--stop);font-weight:700}.num{font:400 28px/1 var(--head);min-width:38px;text-align:right}
-.open{flex:none;background:#ededef;border-radius:13px;padding:10px 12px;font-size:13px;font-weight:600;min-height:44px}.mini{display:flex;align-items:center;flex:none;background:#ededef;border-radius:14px}.mini button{width:42px;height:44px;font-size:22px}.mini input{width:44px;height:44px;border:0;background:none;text-align:center;font-weight:700;font-size:17px;appearance:textfield;-moz-appearance:textfield}.mini input::-webkit-inner-spin-button{display:none}
+.bean{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ededef}.bean:first-child{border:0}.bean .nm{flex:1;min-width:0;text-align:left;font-weight:600;font-size:15px;line-height:1.25}.bean small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:3px}.bean small.warn{color:var(--stop);font-weight:700}.num{font:400 23px/1 var(--head);text-align:right;white-space:nowrap}.gram{display:flex;align-items:center;flex:none;background:#ededef;border-radius:14px;padding-right:14px;font-weight:600}.gram input{width:92px;height:48px;border:0;background:none;text-align:right;font-weight:700;font-size:18px;padding:0 6px;appearance:textfield;-moz-appearance:textfield}.gram input::-webkit-inner-spin-button{display:none}
+.mini{display:flex;align-items:center;flex:none;background:#ededef;border-radius:14px}.mini button{width:42px;height:44px;font-size:22px}.mini input{width:44px;height:44px;border:0;background:none;text-align:center;font-weight:700;font-size:17px;appearance:textfield;-moz-appearance:textfield}.mini input::-webkit-inner-spin-button{display:none}
 .track{list-style:none;margin:14px 0 4px;padding:0}.track li{position:relative;padding:0 0 16px 34px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}.track li::before{content:"";position:absolute;left:4px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #c3c3c8}.track li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:-3px;width:3px;background:#dcdce0}.track li.ok{color:var(--ink);font-weight:600}.track li.ok::before{background:var(--go);border-color:var(--go)}.track li.ok:not(:last-child)::after{background:var(--go)}.track li.at::before{box-shadow:0 0 0 5px #1c6b4730}
 .tag{border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;background:var(--am)}.tag.requested{background:var(--pm)}.tag.out{background:var(--off)}.tag.received{background:var(--vac)}.tag.declined,.tag.cancelled{background:#e3e3e6}.order{margin-top:12px}.items{margin:10px 0 0;padding:0;list-style:none;font-size:15px}.items li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.items b{white-space:nowrap}
 .dot{position:absolute;top:4px;right:calc(50% - 20px);min-width:18px;height:18px;border-radius:9px;background:var(--stop);color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px}nav button{position:relative}.stick{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--card);padding:4px 0 calc(18px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom))}
@@ -99,7 +99,7 @@ const keep={get(k){try{return JSON.parse(localStorage.getItem("toga_"+k))}catch(
 let auth=null,home=null,data=null,week=0,day=wd(),tab="Clock",layout="day",draft=null,edits=0,pin="",month=new Date(dubai()).toISOString().slice(0,7),hours=null,unit="",beans=null,cof="stock";const BIRU="Biru Roastery";
 
 /* ---------- preview data (no real staff) ---------- */
-const demo={beans:{items:["Brazil Sample Natural","Colombia Sample Washed","Ethiopia Sample Natural"].map((name,i)=>({name,size:"250 g",stock:[5,1,3][i],low:2,target:6,perDay:null})),orders:[]},extra:[["Ali","Check the washroom",true,true]],on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
+const demo={beans:{items:["Brazil Sample Natural","Colombia Sample Washed","Ethiopia Sample Natural"].map((name,i)=>({name,size:"",stock:[5200,850,3000][i],low:1000,target:5000,perDay:null})),orders:[]},extra:[["Ali","Check the washroom",true,true]],on:[],done:{},temps:[],weeks:{}},people=["Ali","Bea","Cara","Dan","Eva"],roles=["Barista","Cashier","Waiter","Dessert","Waiter"];
 function demoApi(q){
   if(q.action==="names")return people;const time=hhmm();
   if(q.action==="clock"){demo.on=q.direction==="in"?[...demo.on,q.name]:demo.on.filter(n=>n!==q.name);return{time,metres:0}}
@@ -109,9 +109,9 @@ function demoApi(q){
   if(q.action==="removeTask"){demo.extra=demo.extra.filter(x=>x[1]!==q.task);return true}
   if(q.action==="temp"){demo.temps.push({time,unit:q.unit,celsius:q.celsius,by:q.name,status:+q.celsius>(q.unit==="Freezer"?-18:5)?"TOO WARM":"OK"});return true}
   const B=demo.beans,bean=n=>B.items.find(c=>c.name===n),ts=()=>new Date(dubai()).toISOString().slice(0,16).replace("T"," "),bv=()=>({...structuredClone(B),name:q.name,biru:q.name===BIRU,canOrder:q.name!==BIRU});
-  if(q.action==="openBag")bean(q.coffee).stock--;if(q.action==="countStock")for(const n in q.counts)bean(n).stock=q.counts[n];
+  if(q.action==="countStock")for(const n in q.counts)bean(n).stock=q.counts[n];
   if(q.action==="newOrder")B.orders.unshift({id:String(B.orders.length+1),by:q.name,items:q.items,note:q.note,status:"requested",requested:ts()});
-  if(q.action==="orderStep"){const o=B.orders.find(x=>x.id===q.id);o.status=q.step;o[q.step]=ts();if(q.reason)o.reason=q.reason;if(q.step==="received"){o.received_items=q.items;q.items.forEach(i=>bean(i.n).stock+=i.q)}else if(/ed$/.test(q.step)&&/^(declined|cancelled)$/.test(q.step))o.closed=ts()}
+  if(q.action==="orderStep"){const o=B.orders.find(x=>x.id===q.id);o.status=q.step;o[q.step]=ts();if(q.reason)o.reason=q.reason;if(q.step==="received"){o.received_items=q.items;q.items.forEach(i=>bean(i.n).stock+=i.q*1000)}else if(/ed$/.test(q.step)&&/^(declined|cancelled)$/.test(q.step))o.closed=ts()}
   if(["coffee","openBag","countStock","newOrder","orderStep","saveCoffee","hideCoffee"].includes(q.action))return bv();
   if(q.action==="report")return[{name:"Ali",in:String(Date.now()-36e6),out:String(Date.now())},{name:"Bea",in:String(Date.now()-24e6),out:String(Date.now())}];
   const A="7:15AM-3:30PM BAR",P="3:00PM-11:00PM WAITER 3",O="DAYOFF",base={Ali:[A,A,A,O,A,A,A],Bea:[P,P,O,P,P,P,P],Cara:[O,A,A,A,P,P,P],Dan:[P,O,P,P,A,A,A],Eva:Array(7).fill("VACATION")};
@@ -271,7 +271,7 @@ function dropTask(x){const b=el("button",{className:"btn stop"},"Remove task");b
 /* ---------- coffee ---------- */
 const STEPS=[["requested","Requested"],["accepted","Accepted by Biru"],["processing","Being prepared"],["out","Out for delivery"],["received","Received at Toga"]],TAG={requested:"Waiting for Biru",accepted:"Accepted",processing:"Being prepared",out:"On the way",received:"Received",declined:"Declined",cancelled:"Cancelled"};
 const active=o=>["requested","accepted","processing","out"].includes(o.status);
-const land=n=>(/^Costa Rica/i.exec(n)||[n.split(" ")[0]])[0],short=n=>n.slice(land(n).length).trim()||n,bags=n=>n+(n===1?" bag":" bags");
+const land=n=>(/^Costa Rica/i.exec(n)||[n.split(" ")[0]])[0],short=n=>n.slice(land(n).length).trim()||n,kg=n=>Math.round(n*10)/10+" kg",gr=n=>n.toLocaleString("en-US")+" g",mass=n=>n>=1000?(Math.round(n/100)/10)+" kg":n+" g";
 const lands=l=>{const g={};l.forEach(c=>(g[land(c.name||c.n)]||=[]).push(c));return Object.entries(g)};
 const coming=n=>beans.orders.filter(active).flatMap(o=>o.items).filter(i=>i.n===n).reduce((a,i)=>a+i.q,0);
 const when=t=>{if(!t)return"";const[d,h]=t.split(" ");return(d===new Date(dubai()).toISOString().slice(0,10)?"":nice(new Date(d+"T00:00Z"))+", ")+h};
@@ -288,14 +288,13 @@ function coffeeView(){
 }
 function stockView(){
   const l=beans.items,out=[],isLow=c=>c.stock!==null&&(c.stock===0||(c.low!==null&&c.stock<=c.low)),low=l.filter(isLow);
-  out.push(el("p",{className:"mut",style:"margin:12px 0"},l.reduce((a,c)=>a+(c.stock||0),0)+" bags in stock"+(low.length?" · "+low.length+" running low":"")));
+  out.push(el("p",{className:"mut",style:"margin:12px 0"},mass(l.reduce((a,c)=>a+(c.stock||0),0))+" in stock"+(low.length?" · "+low.length+" running low":"")));
   if(!home.biru)out.push(el("div",{style:"display:grid;gap:8px;grid-template-columns:"+(beans.canOrder?"1fr 1fr":"1fr")},beans.canOrder?el("button",{className:"btn go",onclick:orderSheet},"Order from Biru"):null,el("button",{className:"btn soft",style:"background:var(--card)",onclick:countSheet},"Count stock")));
   for(const[g,list]of lands(l))out.push(el("h2",{},g),el("div",{className:"card",style:"padding:4px 16px"},...list.map(c=>{
-    const way=coming(c.name),left=c.perDay&&c.stock?Math.floor(c.stock/c.perDay):null,notes=[c.size,left!==null?"about "+left+(left===1?" day":" days")+" left":"",way?way+" on order":""].filter(Boolean).join(" · ");
+    const way=coming(c.name),left=c.perDay&&c.stock?Math.floor(c.stock/c.perDay):null,notes=[left!==null?"about "+left+(left===1?" day":" days")+" left":"",way?kg(way)+" on order":""].filter(Boolean).join(" · ");
     const inner=[short(c.name),isLow(c)?el("small",{className:"warn"},c.stock===0?"None left":"Running low"):null,notes?el("small",{},notes):c.stock===null?el("small",{},"Not counted yet"):null];
-    const b=el("button",{className:"open","aria-label":"Open a bag of "+c.name,disabled:!c.stock},"Open bag");b.onclick=()=>act(b,{action:"openBag",coffee:c.name},"Bag opened. "+bags(Math.max(0,Math.round((c.stock-1)*10)/10))+" left");
-    return el("div",{className:"bean"},home.manager?el("button",{className:"nm","aria-label":"Edit "+c.name,onclick:()=>beanSheet(c)},...inner.filter(Boolean)):el("div",{className:"nm"},...inner.filter(Boolean)),el("span",{className:"num"},c.stock===null?"–":String(c.stock)),home.biru?null:b)})));
-  if(home.manager)out.push(el("button",{className:"btn",style:"margin-top:14px",onclick:()=>beanSheet(null)},"Add a coffee"),el("p",{className:"mut"},"Tap a coffee's name to set its bag size and when to reorder."));
+    return el("div",{className:"bean"},home.manager?el("button",{className:"nm","aria-label":"Edit "+c.name,onclick:()=>beanSheet(c)},...inner.filter(Boolean)):el("div",{className:"nm"},...inner.filter(Boolean)),el("span",{className:"num"},c.stock===null?"–":gr(c.stock)))})));
+  if(home.manager)out.push(el("button",{className:"btn",style:"margin-top:14px",onclick:()=>beanSheet(null)},"Add a coffee"),el("p",{className:"mut"},"Tap a coffee's name to set when to reorder."));
   return out;
 }
 function ordersView(){
@@ -311,10 +310,10 @@ function orderCard(o,open){
   const go=(step,text,done,cls="")=>{const b=el("button",{className:"btn "+cls,style:"margin-top:10px"},text);b.onclick=()=>act(b,{action:"orderStep",id:o.id,step},done);return b};
   if(home.biru){if(o.status==="requested")foot.push(go("accepted","Accept order","Order accepted. Toga can see it.","go"),el("button",{className:"btn soft",style:"margin-top:8px",onclick:()=>closeSheet(o,"declined")},"Can't do this order"));
     if(o.status==="accepted")foot.push(go("processing","Start preparing","Marked as being prepared.","go"));if(o.status==="processing")foot.push(go("out","Send out for delivery","Marked as out for delivery.","go"))}
-  else if(beans.canOrder){if(o.status==="requested")foot.push(el("a",{className:"btn center",style:"margin-top:10px;text-decoration:none;display:grid;place-items:center",target:"_blank",rel:"noopener",href:"https://wa.me/?text="+encodeURIComponent("Toga coffee order #"+o.id+"\n"+o.items.map(i=>i.q+" x "+i.n).join("\n")+(o.note?"\nNote: "+o.note:"")+"\nPlease accept it here: "+location.origin+location.pathname)},"Tell Biru on WhatsApp"),el("button",{className:"btn soft",style:"margin-top:8px",onclick:()=>closeSheet(o,"cancelled")},"Cancel order"));
+  else if(beans.canOrder){if(o.status==="requested")foot.push(el("a",{className:"btn center",style:"margin-top:10px;text-decoration:none;display:grid;place-items:center",target:"_blank",rel:"noopener",href:"https://wa.me/?text="+encodeURIComponent("Toga coffee order #"+o.id+"\n"+o.items.map(i=>kg(i.q)+" "+i.n).join("\n")+(o.note?"\nNote: "+o.note:"")+"\nPlease accept it here: "+location.origin+location.pathname)},"Tell Biru on WhatsApp"),el("button",{className:"btn soft",style:"margin-top:8px",onclick:()=>closeSheet(o,"cancelled")},"Cancel order"));
     if(o.status==="out")foot.push(el("button",{className:"btn go",style:"margin-top:10px",onclick:()=>receiveSheet(o)},"It's arrived"))}
-  const got=o.received_items,items=el("ul",{className:"items"},...o.items.map(i=>{const r=got&&got.find(x=>x.n===i.n);return el("li",{},el("span",{},i.n),el("b",{},r&&r.q!==i.q?r.q+" of "+i.q:"× "+i.q))}));
-  box.append(el("div",{className:"bar"},el("div",{},el("h2",{style:"margin:0"},"Order #"+o.id),el("div",{className:"mut"},bags(total)+" · "+o.by+" · "+when(o.requested))),el("span",{className:"tag "+o.status},TAG[o.status])));
+  const got=o.received_items,items=el("ul",{className:"items"},...o.items.map(i=>{const r=got&&got.find(x=>x.n===i.n);return el("li",{},el("span",{},i.n),el("b",{},r&&r.q!==i.q?r.q+" of "+kg(i.q):kg(i.q)))}));
+  box.append(el("div",{className:"bar"},el("div",{},el("h2",{style:"margin:0"},"Order #"+o.id),el("div",{className:"mut"},kg(total)+" · "+o.by+" · "+when(o.requested))),el("span",{className:"tag "+o.status},TAG[o.status])));
   if(open)box.append(el("ol",{className:"track"},...STEPS.map(([k,t],i)=>el("li",{className:(i<=at?"ok":"")+(i===at?" at":"")},el("span",{},t),el("span",{},when(o[k]))))),items,o.note?el("p",{className:"mut",style:"margin:8px 0 0"},"Note: "+o.note):"",...foot);
   else box.append(el("details",{style:"margin-top:8px"},el("summary",{className:"mut",style:"cursor:pointer"},"Details"),el("ol",{className:"track"},...STEPS.filter(([k])=>o[k]).map(([k,t])=>el("li",{className:"ok"},el("span",{},t+(k==="received"&&o.received_by?" by "+o.received_by:"")),el("span",{},when(o[k])))),...(o.closed?[el("li",{},el("span",{},TAG[o.status]+(o.reason?": "+o.reason:"")),el("span",{},when(o.closed)))]:[])),items,o.note?el("p",{className:"mut"},"Note: "+o.note):""));
   return box;
@@ -322,20 +321,20 @@ function orderCard(o,open){
 const shut=()=>el("button",{className:"btn soft",onclick:()=>$("sheet").close()},"Back");
 function orderSheet(){
   const pick={},total=el("span"),b=el("button",{className:"btn go"},total),note=el("input",{className:"field",style:"margin-top:14px",placeholder:"Note for Biru (optional)","aria-label":"Note for Biru",maxLength:200});let hint=false;
-  const sum=()=>{const n=Object.values(pick).reduce((a,x)=>a+(+x.value||0),0);total.textContent=n?"Send order · "+bags(n):"Choose some coffee";b.disabled=!n};
-  const list=lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g),...l.map(c=>{const way=coming(c.name),need=c.low!==null&&c.target!==null&&c.stock!==null&&c.stock+way<=c.low?Math.max(0,Math.ceil(c.target-c.stock-way)):0;if(need)hint=true;
-    const s=stepper(need,c.name);pick[c.name]=s.i;s.i.oninput=sum;return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name),el("small",{},[c.size,c.stock===null?"Not counted":c.stock+" in stock",way?way+" on order":""].filter(Boolean).join(" · "))),s.box)})]);
+  const sum=()=>{const n=Object.values(pick).reduce((a,x)=>a+(+x.value||0),0);total.textContent=n?"Send order · "+kg(n):"Choose some coffee";b.disabled=!n};
+  const list=lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g),...l.map(c=>{const way=coming(c.name),need=c.low!==null&&c.target!==null&&c.stock!==null&&c.stock+way*1000<=c.low?Math.max(0,Math.ceil((c.target-c.stock)/1000-way)):0;if(need)hint=true;
+    const s=stepper(need,c.name);pick[c.name]=s.i;s.i.oninput=sum;return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name),el("small",{},[c.stock===null?"Not counted":gr(c.stock)+" in stock",way?kg(way)+" on order":""].filter(Boolean).join(" · "))),s.box)})]);
   b.onclick=()=>run(b,async()=>{beans=await api({action:"newOrder",note:note.value,items:Object.entries(pick).map(([n,i])=>({n,q:+i.value||0})).filter(i=>i.q>0)});$("sheet").close();cof="orders";buzz();say(beans.emailed?"Order sent. Biru has been emailed.":"Order sent. Tell Biru on WhatsApp too.","ok");render();scrollTo(0,0)});
-  sheet(el("h1",{},"Order from Biru"),el("p",{className:"mut",style:"margin:4px 0 0"},hint?"Filled in with what's running low. Change anything you like.":"Choose how many bags of each."),...list,note,el("div",{className:"stick"},b,shut()));sum();$("sheet").scrollTop=0;
+  sheet(el("h1",{},"Order from Biru"),el("p",{className:"mut",style:"margin:4px 0 0"},hint?"In kilograms. Filled in with what's running low, and you can change anything.":"Choose how many kilograms of each."),...list,note,el("div",{className:"stick"},b,shut()));sum();$("sheet").scrollTop=0;
 }
 function countSheet(){
   const pick={},b=el("button",{className:"btn"},"Save count");
   b.onclick=()=>{const counts={};beans.items.forEach(c=>{const v=pick[c.name].value;if(v!==""&&+v!==c.stock)counts[c.name]=+v});if(!Object.keys(counts).length)return say("Nothing has changed.");act(b,{action:"countStock",counts},"Stock updated")};
-  sheet(el("h1",{},"Count stock"),el("p",{className:"mut",style:"margin:4px 0 0"},"Enter the unopened bags you have now. Leave out any you didn't count."),...lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g),...l.map(c=>{const s=stepper(c.stock,c.name);pick[c.name]=s.i;return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name),c.size?el("small",{},c.size):""),s.box)})]),el("div",{className:"stick"},b,shut()));$("sheet").scrollTop=0;
+  sheet(el("h1",{},"Count stock"),el("p",{className:"mut",style:"margin:4px 0 0"},"Weigh what's left and type the grams, open bags included. Leave out any you didn't count."),...lands(beans.items).flatMap(([g,l])=>[el("div",{className:"group"},g),...l.map(c=>{const i=el("input",{type:"number",min:"0",max:"99999",step:"1",inputMode:"numeric",value:c.stock==null?"":String(c.stock),placeholder:"–","aria-label":c.name+" in grams",onfocus:e=>e.target.select()});pick[c.name]=i;return el("div",{className:"bean"},el("div",{className:"nm"},short(c.name)),el("label",{className:"gram"},i,"g"))})]),el("div",{className:"stick"},b,shut()));$("sheet").scrollTop=0;
 }
 function receiveSheet(o){
   const pick={},b=el("button",{className:"btn go"},"Add to stock");b.onclick=()=>act(b,{action:"orderStep",id:o.id,step:"received",items:o.items.map(i=>({n:i.n,q:+pick[i.n].value||0}))},"Received and added to stock");
-  sheet(el("h1",{},"What arrived?"),el("p",{className:"mut",style:"margin:4px 0 0"},"Change a number if something is missing."),...o.items.map(i=>{const s=stepper(i.q,i.n);pick[i.n]=s.i;return el("div",{className:"bean"},el("div",{className:"nm"},i.n,el("small",{},i.q+" ordered")),s.box)}),b,shut());
+  sheet(el("h1",{},"What arrived?"),el("p",{className:"mut",style:"margin:4px 0 0"},"In kilograms. Change a number if something is missing."),...o.items.map(i=>{const s=stepper(i.q,i.n);pick[i.n]=s.i;return el("div",{className:"bean"},el("div",{className:"nm"},i.n,el("small",{},kg(i.q)+" ordered")),s.box)}),b,shut());
 }
 function closeSheet(o,step){
   const no=step==="declined",r=el("input",{className:"field",placeholder:no?"Reason, so Toga knows":"Reason (optional)","aria-label":"Reason",maxLength:200}),b=el("button",{className:"btn stop"},no?"Decline order":"Cancel order");
@@ -344,10 +343,10 @@ function closeSheet(o,step){
 }
 function beanSheet(c){
   const f=(ph,v,num)=>el("input",{className:"field",style:"margin:4px 0 12px",placeholder:ph,value:v??"",type:num?"number":"text",min:"0",maxLength:90}),lab=(t,i)=>el("label",{style:"font-weight:600;font-size:14px"},t,i);
-  const name=f("Coffee name",""),size=f("For example 250 g",c?.size),low=f("For example 2",c?.low,1),target=f("For example 6",c?.target,1),b=el("button",{className:"btn"},"Save");
-  b.onclick=()=>act(b,{action:"saveCoffee",isNew:!c,coffee:c?c.name:name.value,size:size.value,low:low.value,target:target.value},"Saved");
+  const name=f("Coffee name",""),low=f("For example 1000",c?.low,1),target=f("For example 4000",c?.target,1),b=el("button",{className:"btn"},"Save");
+  b.onclick=()=>act(b,{action:"saveCoffee",isNew:!c,coffee:c?c.name:name.value,low:low.value,target:target.value},"Saved");
   const hide=c?el("button",{className:"btn soft",style:"color:var(--stop)"},"Take off the list"):null;if(hide)hide.onclick=()=>{if(hide.dataset.sure)return act(hide,{action:"hideCoffee",coffee:c.name},"Taken off the list");hide.dataset.sure=1;hide.textContent="Tap again to take it off"};
-  sheet(el("h1",{style:"font-size:24px;margin-bottom:14px"},c?c.name:"Add a coffee"),c?"":lab("Name, starting with the country",name),lab("Bag size",size),lab("Reorder when this many bags are left",low),lab("Bags to have after a delivery",target),b,hide,shut());
+  sheet(el("h1",{style:"font-size:24px;margin-bottom:14px"},c?c.name:"Add a coffee"),c?"":lab("Name, starting with the country",name),lab("Reorder when this many grams are left",low),lab("Grams to have after a delivery",target),b,hide,shut());
 }
 /* ---------- report ---------- */
 function totals(){const t={};(hours||[]).forEach(s=>{const r=t[s.name]||={name:s.name,n:0,bad:0,days:{}},h=(s.out-s.in)/36e5;r.n++;if(!s.out||h>16){r.bad++;return}const d=Math.floor((+s.in+144e5)/864e5);r.days[d]=(r.days[d]||0)+h});
